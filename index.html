@@ -123,7 +123,7 @@
     transform: translateY(-50%);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     z-index: 50;
   }
   .side-dot {
@@ -270,9 +270,46 @@
   }
   .hidden-download a:hover { opacity: 1; color: #fff; }
 
+  /* ── Заметная ссылка на скачивание в конце ── */
+  .download-block {
+    max-width: 960px;
+    margin: 30px auto 0;
+    padding: 20px;
+    background: #fffdf7;
+    border: 2px solid #3d5a3d;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+  }
+  .download-block h3 {
+    font-size: 18px;
+    color: #2a3f2a;
+    margin-bottom: 10px;
+  }
+  .download-block p {
+    font-size: 13px;
+    color: #5a6b5a;
+    margin-bottom: 14px;
+  }
+  .download-btn {
+    display: inline-block;
+    background: #3d5a3d;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 26px;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .download-btn:hover {
+    background: #2a3f2a;
+    transform: translateY(-1px);
+  }
+
   @media (max-width: 600px) {
     h1 { font-size: 24px; }
-    .side-dots { right: 4px; gap: 8px; }
+    .side-dots { right: 4px; gap: 6px; }
     .side-dot { width: 18px; height: 18px; }
     .side-dot .dot-num { display: none; }
     .modal-window { padding: 20px; }
@@ -541,7 +578,7 @@
 
 </div>
 
-<!-- ═══ ВСЕ ТОЧКИ В ОДНОМ МЕСТЕ СБОКУ ═══ -->
+<!-- ═══ ВСЕ 12 ТОЧЕК В ОДНОМ МЕСТЕ СБОКУ ═══ -->
 <div class="side-dots">
   <div class="side-dot" data-modal="modal1"><span class="dot-num">Раздел 1</span></div>
   <div class="side-dot" data-modal="modal2"><span class="dot-num">Раздел 2</span></div>
@@ -554,6 +591,7 @@
   <div class="side-dot" data-modal="modal9"><span class="dot-num">Раздел 9</span></div>
   <div class="side-dot" data-modal="modal10"><span class="dot-num">Раздел 10</span></div>
   <div class="side-dot" data-modal="modal11"><span class="dot-num">Раздел 11</span></div>
+  <div class="side-dot" data-modal="modal12"><span class="dot-num">Раздел 12</span></div>
 </div>
 
 <!-- ═══ МОДАЛЬНЫЕ ОКНА (скрытые блоки из файла) ═══ -->
@@ -799,7 +837,14 @@
     <strong>Ученик:</strong> Главная причина – весеннее солнце.</p>
     <p><strong>Микровывод учителя:</strong> Верно! Солнце поднимается выше – теплеет, тает снег, оттаивает почва, появляются растения и прилетают птицы. Всё это происходит и в природе нашего родного края. Мы прошли все четыре остановки. Главная причина весенних изменений – весеннее солнце.</p>
     <p><strong>Учитель:</strong> Оцените работу цветными карандашами: зелёный – если всё поняли и работали; жёлтый – были трудности; красный – не поняли. Вы все молодцы, хочу отметить особенно активную работу. На этом урок закончен, всем спасибо.</p>
-    <hr style="margin: 18px 0; border: none; border-top: 1px dashed #cfc8b5;">
+  </div>
+</div>
+
+<!-- Модал 12 — Маршрутный лист + карточки (финальный блок) -->
+<div class="modal-overlay" id="modal12">
+  <div class="modal-window">
+    <button class="modal-close" onclick="closeModal('modal12')">×</button>
+    <h2>Раздел 12. Маршрутный лист и карточки</h2>
     <p><strong>Маршрутный лист «В гости к весне»</strong><br>
     Имя: ______________________<br><br>
     1. Неживая природа весной □<br>
@@ -870,6 +915,13 @@
     <a href="demo_okr_got.docx" download>⤓</a>
   </div>
 </footer>
+
+<!-- ═══ ЗАМЕТНАЯ ССЫЛКА НА СКАЧИВАНИЕ В КОНЦЕ ═══ -->
+<div class="download-block">
+  <h3>Скачать материалы</h3>
+  <p>Полный текст методической разработки в формате Word (.docx)</p>
+  <a class="download-btn" href="demo_okr_got.docx" download>⬇ Скачать demo_okr_got.docx</a>
+</div>
 
 <script>
   document.querySelectorAll('[data-modal]').forEach(function(el) {
