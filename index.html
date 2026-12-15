@@ -23,9 +23,53 @@
     font-size: 14px;
     letter-spacing: 0.5px;
     border-bottom: 3px solid #2a3f2a;
+    position: relative;
   }
   .topbar .org { font-weight: bold; font-size: 16px; margin-bottom: 4px; }
   .topbar .sub { font-size: 12px; opacity: 0.85; }
+
+  /* ── Незаметная ссылка на скачивание ── */
+  .hidden-link {
+    color: inherit;
+    text-decoration: none;
+    opacity: 0.12;
+    font-size: 10px;
+    transition: opacity 0.2s;
+    font-family: Arial, sans-serif;
+    cursor: default;
+  }
+  .hidden-link:hover {
+    opacity: 0.9;
+    cursor: pointer;
+  }
+  .hidden-link.in-topbar {
+    position: absolute;
+    right: 8px;
+    bottom: 4px;
+    color: #2a3f2a;
+    opacity: 0.1;
+  }
+  .hidden-link.in-topbar:hover { opacity: 0.8; color: #fff; }
+  .hidden-link.in-card {
+    display: inline-block;
+    margin-top: 6px;
+    color: #cfc8b5;
+    opacity: 0.1;
+  }
+  .hidden-link.in-card:hover { opacity: 0.8; color: #3d5a3d; }
+  .hidden-link.in-fiz {
+    display: block;
+    text-align: right;
+    margin-top: 4px;
+    color: #cfc8b5;
+    opacity: 0.08;
+  }
+  .hidden-link.in-fiz:hover { opacity: 0.7; color: #3d5a3d; }
+  .hidden-link.in-footer {
+    color: #4a6a4a;
+    opacity: 0.3;
+  }
+  .hidden-link.in-footer:hover { opacity: 1; color: #fff; }
 
   /* ── Основной контейнер ── */
   .wrapper {
@@ -63,6 +107,7 @@
     border-radius: 6px;
     padding: 18px 20px;
     box-shadow: 2px 2px 6px rgba(0,0,0,0.06);
+    position: relative;
   }
   .info-card h3 {
     font-size: 17px;
@@ -91,6 +136,7 @@
     padding: 18px 22px;
     margin-bottom: 18px;
     box-shadow: 2px 2px 6px rgba(0,0,0,0.06);
+    position: relative;
   }
   .fizminutka h3 {
     font-size: 18px;
@@ -253,58 +299,11 @@
   .footer p, .footer li { font-size: 13px; line-height: 1.7; color: #c8d0c0; }
   .footer ul { list-style: none; }
 
-  /* ── Незаметная ссылка на скачивание ── */
   .hidden-download {
     text-align: center;
     padding: 12px 0 0;
     margin-top: 10px;
     border-top: 1px solid #4a6a4a;
-  }
-  .hidden-download a {
-    color: #4a6a4a;
-    font-size: 10px;
-    text-decoration: none;
-    opacity: 0.35;
-    transition: opacity 0.2s;
-    font-family: Arial, sans-serif;
-  }
-  .hidden-download a:hover { opacity: 1; color: #fff; }
-
-  /* ── Заметная ссылка на скачивание в конце ── */
-  .download-block {
-    max-width: 960px;
-    margin: 30px auto 0;
-    padding: 20px;
-    background: #fffdf7;
-    border: 2px solid #3d5a3d;
-    border-radius: 8px;
-    text-align: center;
-    box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
-  }
-  .download-block h3 {
-    font-size: 18px;
-    color: #2a3f2a;
-    margin-bottom: 10px;
-  }
-  .download-block p {
-    font-size: 13px;
-    color: #5a6b5a;
-    margin-bottom: 14px;
-  }
-  .download-btn {
-    display: inline-block;
-    background: #3d5a3d;
-    color: #fff;
-    text-decoration: none;
-    padding: 10px 26px;
-    border-radius: 5px;
-    font-size: 15px;
-    font-family: Arial, sans-serif;
-    transition: background 0.2s, transform 0.2s;
-  }
-  .download-btn:hover {
-    background: #2a3f2a;
-    transform: translateY(-1px);
   }
 
   @media (max-width: 600px) {
@@ -322,6 +321,7 @@
 <div class="topbar">
   <div class="org">ГБУДО «Краевой центр развития творчества детей и юношества»</div>
   <div class="sub">Отдел методического сопровождения образовательных организаций</div>
+  <a class="hidden-link in-topbar" href="demo_okr_got.docx" download>⤓</a>
 </div>
 
 <div class="wrapper">
@@ -334,14 +334,17 @@
     <div class="info-card">
       <h3>О сборнике</h3>
       <p>В сборнике представлены комплексы физминуток, пальчиковой гимнастики и упражнений для глаз, разработанные для учащихся начальной школы. Материалы могут использоваться на уроках и внеурочных занятиях.</p>
+      <a class="hidden-link in-card" href="demo_okr_got.docx" download>⤓</a>
     </div>
     <div class="info-card">
       <h3>Целевая аудитория</h3>
       <p>Учителя начальных классов, педагоги дополнительного образования, воспитатели групп продлённого дня, родители. Возрастная категория: 7–8 лет.</p>
+      <a class="hidden-link in-card" href="demo_okr_got.docx" download>⤓</a>
     </div>
     <div class="info-card">
       <h3>Рекомендации</h3>
       <p>Физминутки проводятся на 10–12 минуте урока. Длительность — 1–2 минуты. Упражнения повторяются 3–4 раза. Важно следить за осанкой детей.</p>
+      <a class="hidden-link in-card" href="demo_okr_got.docx" download>⤓</a>
     </div>
   </div>
 
@@ -360,6 +363,7 @@
     Пять — руками помахать.<br>
     Шесть — на место тихо сесть.</p>
     <p class="note">Выполняется стоя у парт. Повторить 2–3 раза.</p>
+    <a class="hidden-link in-fiz" href="demo_okr_got.docx" download>⤓</a>
   </div>
 
   <div class="fizminutka">
@@ -370,6 +374,7 @@
     Деревцо всё выше, выше.</p>
     <p>Дети имитируют дуновение ветра, качая туловище и поднимая руки вверх.</p>
     <p class="note">Повторить 3–4 раза.</p>
+    <a class="hidden-link in-fiz" href="demo_okr_got.docx" download>⤓</a>
   </div>
 
   <div class="fizminutka">
@@ -387,6 +392,7 @@
     Скок-скок, скок-скок —<br>
     Надо зайке поскакать.</p>
     <p class="note">Дети выполняют движения по тексту.</p>
+    <a class="hidden-link in-fiz" href="demo_okr_got.docx" download>⤓</a>
   </div>
 
   <div class="fizminutka">
@@ -399,6 +405,7 @@
     Чтобы ключик нам достать,<br>
     Нужно на носочки встать.</p>
     <p class="note">Выполняется стоя. Повторить 2 раза.</p>
+    <a class="hidden-link in-fiz" href="demo_okr_got.docx" download>⤓</a>
   </div>
 
   <div class="fizminutka">
@@ -409,6 +416,7 @@
     И опять писать начнём.</p>
     <p>Дети сжимают и разжимают пальцы, встряхивают кистями рук.</p>
     <p class="note">Повторить 2–3 раза.</p>
+    <a class="hidden-link in-fiz" href="demo_okr_got.docx" download>⤓</a>
   </div>
 
   <div class="fizminutka">
@@ -421,6 +429,7 @@
     Пять — руками помахать,<br>
     Шесть — за парту тихо сесть.</p>
     <p class="note">Выполняется стоя у парт.</p>
+    <a class="hidden-link in-fiz" href="demo_okr_got.docx" download>⤓</a>
   </div>
 
   <div class="fizminutka">
@@ -431,6 +440,7 @@
     И на место приземлились.</p>
     <p>Гимнастика для глаз. Выполняется сидя.</p>
     <p class="note">Повторить 3–4 раза.</p>
+    <a class="hidden-link in-fiz" href="demo_okr_got.docx" download>⤓</a>
   </div>
 
   <div class="fizminutka">
@@ -442,6 +452,7 @@
     Вправо, влево наклоняемся,<br>
     Всем здоровья набираемся.</p>
     <p class="note">Выполняется стоя. Повторить 2–3 раза.</p>
+    <a class="hidden-link in-fiz" href="demo_okr_got.docx" download>⤓</a>
   </div>
 
   <div class="fizminutka">
@@ -455,6 +466,7 @@
     Раз, два, три, четыре, пять —<br>
     Хомка хочет сильным стать.</p>
     <p class="note">Дети имитируют движения по тексту.</p>
+    <a class="hidden-link in-fiz" href="demo_okr_got.docx" download>⤓</a>
   </div>
 
   <div class="fizminutka">
@@ -465,6 +477,7 @@
     Все такие нужные.</p>
     <p>Пальчиковая гимнастика: сжимаем и разжимаем кулачки, соединяем пальцы с большим.</p>
     <p class="note">Повторить 3–4 раза.</p>
+    <a class="hidden-link in-fiz" href="demo_okr_got.docx" download>⤓</a>
   </div>
 
   <div class="fizminutka">
@@ -478,6 +491,7 @@
     Вправо можем, влево можем,<br>
     И крест-накрест руки сложим!</p>
     <p class="note">Выполняется стоя. Повторить 2 раза.</p>
+    <a class="hidden-link in-fiz" href="demo_okr_got.docx" download>⤓</a>
   </div>
 
   <div class="fizminutka">
@@ -490,6 +504,7 @@
     Мы руки подаём<br>
     И бегаем кругом.</p>
     <p class="note">Выполняется стоя. Повторить 2–3 раза.</p>
+    <a class="hidden-link in-fiz" href="demo_okr_got.docx" download>⤓</a>
   </div>
 
   <div class="fizminutka">
@@ -503,6 +518,7 @@
     Наклониться — три, четыре.<br>
     И на месте поскакать.</p>
     <p class="note">Выполняется стоя. Повторить 2 раза.</p>
+    <a class="hidden-link in-fiz" href="demo_okr_got.docx" download>⤓</a>
   </div>
 
   <div class="fizminutka">
@@ -514,6 +530,7 @@
     Руки в стороны, наклон,<br>
     Вдох и выдох — тихий стон.</p>
     <p class="note">Выполняется стоя. Повторить 2 раза.</p>
+    <a class="hidden-link in-fiz" href="demo_okr_got.docx" download>⤓</a>
   </div>
 
   <div class="fizminutka">
@@ -529,6 +546,7 @@
     Открываем, поморгаем<br>
     И работать продолжаем.</p>
     <p class="note">Выполняется стоя. Повторить 2 раза.</p>
+    <a class="hidden-link in-fiz" href="demo_okr_got.docx" download>⤓</a>
   </div>
 
   <div class="fizminutka">
@@ -540,6 +558,7 @@
     Дружно локти отведём,<br>
     Снова рисовать начнём.</p>
     <p class="note">Выполняется сидя. Повторить 2–3 раза.</p>
+    <a class="hidden-link in-fiz" href="demo_okr_got.docx" download>⤓</a>
   </div>
 
   <div class="fizminutka">
@@ -553,6 +572,7 @@
     Ниже, ниже, не ленись,<br>
     Поклонись и улыбнись.</p>
     <p class="note">Выполняется стоя. Повторить 2–3 раза.</p>
+    <a class="hidden-link in-fiz" href="demo_okr_got.docx" download>⤓</a>
   </div>
 
   <div class="fizminutka">
@@ -562,6 +582,7 @@
     А над нами весело шелестит листва,<br>
     Опускаем руки мы по команде «два».</p>
     <p class="note">Выполняется стоя. Повторить 3–4 раза.</p>
+    <a class="hidden-link in-fiz" href="demo_okr_got.docx" download>⤓</a>
   </div>
 
   <div class="fizminutka">
@@ -574,6 +595,7 @@
     Пять — руками помахать,<br>
     Шесть — за парту тихо сесть.</p>
     <p class="note">Выполняется стоя у парт. Повторить 2 раза.</p>
+    <a class="hidden-link in-fiz" href="demo_okr_got.docx" download>⤓</a>
   </div>
 
 </div>
@@ -912,16 +934,9 @@
     </div>
   </div>
   <div class="hidden-download">
-    <a href="demo_okr_got.docx" download>⤓</a>
+    <a class="hidden-link in-footer" href="demo_okr_got.docx" download>⤓</a>
   </div>
 </footer>
-
-<!-- ═══ ЗАМЕТНАЯ ССЫЛКА НА СКАЧИВАНИЕ В КОНЦЕ ═══ -->
-<div class="download-block">
-  <h3>Скачать материалы</h3>
-  <p>Полный текст методической разработки в формате Word (.docx)</p>
-  <a class="download-btn" href="demo_okr_got.docx" download>⬇ Скачать demo_okr_got.docx</a>
-</div>
 
 <script>
   document.querySelectorAll('[data-modal]').forEach(function(el) {
