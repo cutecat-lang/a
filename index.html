@@ -24,15 +24,8 @@
     letter-spacing: 0.5px;
     border-bottom: 3px solid #2a3f2a;
   }
-  .topbar .org {
-    font-weight: bold;
-    font-size: 16px;
-    margin-bottom: 4px;
-  }
-  .topbar .sub {
-    font-size: 12px;
-    opacity: 0.85;
-  }
+  .topbar .org { font-weight: bold; font-size: 16px; margin-bottom: 4px; }
+  .topbar .sub { font-size: 12px; opacity: 0.85; }
 
   /* ── Основной контейнер ── */
   .wrapper {
@@ -78,14 +71,11 @@
     border-bottom: 1px dashed #cfc8b5;
     padding-bottom: 5px;
   }
-  .info-card p {
-    font-size: 14px;
-    color: #4a4a4a;
-  }
+  .info-card p { font-size: 14px; color: #4a4a4a; }
 
-  /* ── Секция с точками ── */
+  /* ── Секция с физминутками ── */
   .section-title {
-    font-size: 22px;
+    font-size: 24px;
     color: #2a3f2a;
     margin: 35px 0 15px;
     text-align: center;
@@ -93,66 +83,82 @@
     padding-bottom: 8px;
   }
 
-  /* ── Точки (кнопки-разделы) ── */
-  .dots-area {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 28px;
-    padding: 20px 0 10px;
+  .fizminutka {
+    background: #fffdf7;
+    border: 1px solid #cfc8b5;
+    border-left: 5px solid #7a9a7a;
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.06);
   }
-  .dot-btn {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: #7a9a7a;
-    border: 3px solid #3d5a3d;
-    cursor: pointer;
-    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
-    position: relative;
+  .fizminutka h3 {
+    font-size: 18px;
+    color: #2a3f2a;
+    margin-bottom: 10px;
   }
-  .dot-btn:hover {
-    transform: scale(1.25);
-    background: #3d5a3d;
-    box-shadow: 0 0 12px rgba(61,90,61,0.5);
+  .fizminutka p {
+    font-size: 14px;
+    color: #3a3a3a;
+    margin-bottom: 6px;
   }
-  .dot-btn .dot-label {
-    position: absolute;
-    bottom: -22px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 11px;
-    color: #6a6a6a;
-    white-space: nowrap;
-    font-family: Arial, sans-serif;
+  .fizminutka .stihi {
+    font-style: italic;
+    color: #3d5a3d;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid #cfc8b5;
+  }
+  .fizminutka .note {
+    font-size: 12px;
+    color: #8a8a8a;
+    margin-top: 8px;
   }
 
-  /* ── Боковые точки ── */
+  /* ── Боковые точки (все в одном месте) ── */
   .side-dots {
     position: fixed;
-    right: 12px;
+    right: 14px;
     top: 50%;
     transform: translateY(-50%);
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
     z-index: 50;
   }
   .side-dot {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     background: #9aaa8a;
     border: 2px solid #3d5a3d;
     cursor: pointer;
-    transition: transform 0.2s, background 0.2s;
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
     box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    position: relative;
   }
   .side-dot:hover {
     transform: scale(1.3);
     background: #3d5a3d;
+    box-shadow: 0 0 10px rgba(61,90,61,0.6);
   }
+  .side-dot .dot-num {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    color: #3d5a3d;
+    font-family: Arial, sans-serif;
+    opacity: 0;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+    background: #fffdf7;
+    padding: 2px 6px;
+    border-radius: 3px;
+    border: 1px solid #cfc8b5;
+  }
+  .side-dot:hover .dot-num { opacity: 1; }
 
   /* ── Модальное окно ── */
   .modal-overlay {
@@ -165,9 +171,7 @@
     align-items: center;
     padding: 20px;
   }
-  .modal-overlay.active {
-    display: flex;
-  }
+  .modal-overlay.active { display: flex; }
   .modal-window {
     background: #fffdf7;
     border: 2px solid #3d5a3d;
@@ -246,11 +250,7 @@
     border-bottom: 1px solid #5a7a5a;
     padding-bottom: 5px;
   }
-  .footer p, .footer li {
-    font-size: 13px;
-    line-height: 1.7;
-    color: #c8d0c0;
-  }
+  .footer p, .footer li { font-size: 13px; line-height: 1.7; color: #c8d0c0; }
   .footer ul { list-style: none; }
 
   /* ── Незаметная ссылка на скачивание ── */
@@ -268,16 +268,13 @@
     transition: opacity 0.2s;
     font-family: Arial, sans-serif;
   }
-  .hidden-download a:hover {
-    opacity: 1;
-    color: #fff;
-  }
+  .hidden-download a:hover { opacity: 1; color: #fff; }
 
-  /* ── Адаптивность ── */
   @media (max-width: 600px) {
     h1 { font-size: 24px; }
-    .side-dots { right: 6px; gap: 10px; }
-    .side-dot { width: 16px; height: 16px; }
+    .side-dots { right: 4px; gap: 8px; }
+    .side-dot { width: 18px; height: 18px; }
+    .side-dot .dot-num { display: none; }
     .modal-window { padding: 20px; }
   }
 </style>
@@ -311,29 +308,255 @@
     </div>
   </div>
 
-  <!-- ═══ ОСНОВНЫЕ РАЗДЕЛЫ (ТОЧКИ) ═══ -->
-  <h2 class="section-title">Разделы сборника</h2>
-  <div class="dots-area">
-    <div class="dot-btn" data-modal="modal1" title="Раздел 1"><span class="dot-label">1</span></div>
-    <div class="dot-btn" data-modal="modal2" title="Раздел 2"><span class="dot-label">2</span></div>
-    <div class="dot-btn" data-modal="modal3" title="Раздел 3"><span class="dot-label">3</span></div>
-    <div class="dot-btn" data-modal="modal4" title="Раздел 4"><span class="dot-label">4</span></div>
-    <div class="dot-btn" data-modal="modal5" title="Раздел 5"><span class="dot-label">5</span></div>
+  <!-- ═══ ФИЗМИНУТКИ ═══ -->
+  <h2 class="section-title">Физминутки в стихах</h2>
+
+  <div class="fizminutka">
+    <h3>1. «Раз, два, три, четыре, пять»</h3>
+    <p class="stihi">Раз, два, три, четыре, пять —<br>
+    Все умеем мы считать.<br>
+    Раз! Подняться, потянуться.<br>
+    Два! Согнуться, разогнуться.<br>
+    Три! В ладоши три хлопка,<br>
+    Головою три кивка.<br>
+    На четыре — руки шире.<br>
+    Пять — руками помахать.<br>
+    Шесть — на место тихо сесть.</p>
+    <p class="note">Выполняется стоя у парт. Повторить 2–3 раза.</p>
+  </div>
+
+  <div class="fizminutka">
+    <h3>2. «Ветер дует нам в лицо»</h3>
+    <p class="stihi">Ветер дует нам в лицо,<br>
+    Закачалось деревцо.<br>
+    Ветер тише, тише, тише —<br>
+    Деревцо всё выше, выше.</p>
+    <p>Дети имитируют дуновение ветра, качая туловище и поднимая руки вверх.</p>
+    <p class="note">Повторить 3–4 раза.</p>
+  </div>
+
+  <div class="fizminutka">
+    <h3>3. «Зайка серенький сидит»</h3>
+    <p class="stihi">Зайка серенький сидит<br>
+    И ушами шевелит.<br>
+    Вот так, вот так<br>
+    Он ушами шевелит.<br><br>
+    Зайке холодно сидеть,<br>
+    Надо лапочки погреть.<br>
+    Хлоп-хлоп, хлоп-хлоп —<br>
+    Надо лапочки погреть.<br><br>
+    Зайке холодно стоять,<br>
+    Надо зайке поскакать.<br>
+    Скок-скок, скок-скок —<br>
+    Надо зайке поскакать.</p>
+    <p class="note">Дети выполняют движения по тексту.</p>
+  </div>
+
+  <div class="fizminutka">
+    <h3>4. «Буратино потянулся»</h3>
+    <p class="stihi">Буратино потянулся,<br>
+    Раз — нагнулся,<br>
+    Два — нагнулся,<br>
+    Руки в стороны развёл,<br>
+    Ключик, видно, не нашёл.<br>
+    Чтобы ключик нам достать,<br>
+    Нужно на носочки встать.</p>
+    <p class="note">Выполняется стоя. Повторить 2 раза.</p>
+  </div>
+
+  <div class="fizminutka">
+    <h3>5. «Мы писали, мы писали»</h3>
+    <p class="stihi">Мы писали, мы писали,<br>
+    Наши пальчики устали.<br>
+    Мы немного отдохнём<br>
+    И опять писать начнём.</p>
+    <p>Дети сжимают и разжимают пальцы, встряхивают кистями рук.</p>
+    <p class="note">Повторить 2–3 раза.</p>
+  </div>
+
+  <div class="fizminutka">
+    <h3>6. «Раз — подняться, потянуться»</h3>
+    <p class="stihi">Раз — подняться, потянуться,<br>
+    Два — согнуться, разогнуться,<br>
+    Три — в ладоши три хлопка,<br>
+    Головою три кивка.<br>
+    На четыре — руки шире,<br>
+    Пять — руками помахать,<br>
+    Шесть — за парту тихо сесть.</p>
+    <p class="note">Выполняется стоя у парт.</p>
+  </div>
+
+  <div class="fizminutka">
+    <h3>7. «Глазки»</h3>
+    <p class="stihi">Глазки вверх, глазки вниз,<br>
+    Глазки влево, глазки вправо.<br>
+    Покружились, покружились<br>
+    И на место приземлились.</p>
+    <p>Гимнастика для глаз. Выполняется сидя.</p>
+    <p class="note">Повторить 3–4 раза.</p>
+  </div>
+
+  <div class="fizminutka">
+    <h3>8. «Мы старались, мы учились»</h3>
+    <p class="stihi">Мы старались, мы учились,<br>
+    И немного утомились.<br>
+    Сделать мы теперь должны<br>
+    Упражненье для спины.<br>
+    Вправо, влево наклоняемся,<br>
+    Всем здоровья набираемся.</p>
+    <p class="note">Выполняется стоя. Повторить 2–3 раза.</p>
+  </div>
+
+  <div class="fizminutka">
+    <h3>9. «Хомка, хомка, хомячок»</h3>
+    <p class="stihi">Хомка, хомка, хомячок,<br>
+    Полосатенький бочок.<br>
+    Хомка раненько встаёт,<br>
+    Щёчки моет, шейку трёт.<br>
+    Подметает хомка хатку<br>
+    И выходит на зарядку.<br>
+    Раз, два, три, четыре, пять —<br>
+    Хомка хочет сильным стать.</p>
+    <p class="note">Дети имитируют движения по тексту.</p>
+  </div>
+
+  <div class="fizminutka">
+    <h3>10. «Пальчики»</h3>
+    <p class="stihi">Раз-два-три-четыре-пять —<br>
+    Будем пальчики считать.<br>
+    Крепкие, дружные,<br>
+    Все такие нужные.</p>
+    <p>Пальчиковая гимнастика: сжимаем и разжимаем кулачки, соединяем пальцы с большим.</p>
+    <p class="note">Повторить 3–4 раза.</p>
+  </div>
+
+  <div class="fizminutka">
+    <h3>11. «Вверх ладошки!»</h3>
+    <p class="stihi">Вверх ладошки! Хлоп! Хлоп!<br>
+    По коленкам — шлёп! Шлёп!<br>
+    По плечам теперь похлопай!<br>
+    По бокам себя пошлёпай!<br>
+    Можем хлопнуть за спиной!<br>
+    Хлопаем перед собой!<br>
+    Вправо можем, влево можем,<br>
+    И крест-накрест руки сложим!</p>
+    <p class="note">Выполняется стоя. Повторить 2 раза.</p>
+  </div>
+
+  <div class="fizminutka">
+    <h3>12. «Мы топаем ногами»</h3>
+    <p class="stihi">Мы топаем ногами,<br>
+    Мы хлопаем руками,<br>
+    Киваем головой.<br>
+    Мы руки поднимаем,<br>
+    Мы руки опускаем,<br>
+    Мы руки подаём<br>
+    И бегаем кругом.</p>
+    <p class="note">Выполняется стоя. Повторить 2–3 раза.</p>
+  </div>
+
+  <div class="fizminutka">
+    <h3>13. «Солнце глянуло в кроватку»</h3>
+    <p class="stihi">Солнце глянуло в кроватку —<br>
+    Раз, два, три, четыре, пять.<br>
+    Все мы делаем зарядку,<br>
+    Надо делать всё вот так:<br>
+    Руки вытянуть пошире —<br>
+    Раз, два, три, четыре, пять.<br>
+    Наклониться — три, четыре.<br>
+    И на месте поскакать.</p>
+    <p class="note">Выполняется стоя. Повторить 2 раза.</p>
+  </div>
+
+  <div class="fizminutka">
+    <h3>14. «А теперь мы отдохнём»</h3>
+    <p class="stihi">А теперь мы отдохнём<br>
+    И опять писать начнём.<br>
+    Тихо встали, руки вверх,<br>
+    Потянулись — выше всех.<br>
+    Руки в стороны, наклон,<br>
+    Вдох и выдох — тихий стон.</p>
+    <p class="note">Выполняется стоя. Повторить 2 раза.</p>
+  </div>
+
+  <div class="fizminutka">
+    <h3>15. «Вы, наверное, устали?»</h3>
+    <p class="stihi">Вы, наверное, устали?<br>
+    Ну, тогда все дружно встали.<br>
+    Ножками потопали,<br>
+    Ручками похлопали.<br>
+    Покружились, повертелись<br>
+    И за парты все уселись.<br>
+    Глазки крепко закрываем,<br>
+    Дружно до пяти считаем.<br>
+    Открываем, поморгаем<br>
+    И работать продолжаем.</p>
+    <p class="note">Выполняется стоя. Повторить 2 раза.</p>
+  </div>
+
+  <div class="fizminutka">
+    <h3>16. «Мы сегодня рисовали»</h3>
+    <p class="stihi">Мы сегодня рисовали,<br>
+    Наши пальчики устали.<br>
+    Пусть немного отдохнут,<br>
+    Снова рисовать начнут.<br>
+    Дружно локти отведём,<br>
+    Снова рисовать начнём.</p>
+    <p class="note">Выполняется сидя. Повторить 2–3 раза.</p>
+  </div>
+
+  <div class="fizminutka">
+    <h3>17. «Вот мы руки развели»</h3>
+    <p class="stihi">Вот мы руки развели,<br>
+    Словно удивились.<br>
+    И друг другу до земли<br>
+    В пояс поклонились.<br>
+    Наклонились, выпрямились,<br>
+    Наклонились, выпрямились.<br>
+    Ниже, ниже, не ленись,<br>
+    Поклонись и улыбнись.</p>
+    <p class="note">Выполняется стоя. Повторить 2–3 раза.</p>
+  </div>
+
+  <div class="fizminutka">
+    <h3>18. «На зарядку солнышко поднимает нас»</h3>
+    <p class="stihi">На зарядку солнышко поднимает нас,<br>
+    Поднимаем руки мы по команде «раз».<br>
+    А над нами весело шелестит листва,<br>
+    Опускаем руки мы по команде «два».</p>
+    <p class="note">Выполняется стоя. Повторить 3–4 раза.</p>
+  </div>
+
+  <div class="fizminutka">
+    <h3>19. «Шесть на место тихо сесть»</h3>
+    <p class="stihi">Раз — подняться, потянуться,<br>
+    Два — согнуться, разогнуться,<br>
+    Три — в ладоши три хлопка,<br>
+    Головою три кивка.<br>
+    На четыре — руки шире,<br>
+    Пять — руками помахать,<br>
+    Шесть — за парту тихо сесть.</p>
+    <p class="note">Выполняется стоя у парт. Повторить 2 раза.</p>
   </div>
 
 </div>
 
-<!-- ═══ БОКОВЫЕ ТОЧКИ ═══ -->
+<!-- ═══ ВСЕ ТОЧКИ В ОДНОМ МЕСТЕ СБОКУ ═══ -->
 <div class="side-dots">
-  <div class="side-dot" data-modal="modal6" title="Доп. блок 1"></div>
-  <div class="side-dot" data-modal="modal7" title="Доп. блок 2"></div>
-  <div class="side-dot" data-modal="modal8" title="Доп. блок 3"></div>
-  <div class="side-dot" data-modal="modal9" title="Доп. блок 4"></div>
-  <div class="side-dot" data-modal="modal10" title="Доп. блок 5"></div>
-  <div class="side-dot" data-modal="modal11" title="Доп. блок 6"></div>
+  <div class="side-dot" data-modal="modal1"><span class="dot-num">Раздел 1</span></div>
+  <div class="side-dot" data-modal="modal2"><span class="dot-num">Раздел 2</span></div>
+  <div class="side-dot" data-modal="modal3"><span class="dot-num">Раздел 3</span></div>
+  <div class="side-dot" data-modal="modal4"><span class="dot-num">Раздел 4</span></div>
+  <div class="side-dot" data-modal="modal5"><span class="dot-num">Раздел 5</span></div>
+  <div class="side-dot" data-modal="modal6"><span class="dot-num">Раздел 6</span></div>
+  <div class="side-dot" data-modal="modal7"><span class="dot-num">Раздел 7</span></div>
+  <div class="side-dot" data-modal="modal8"><span class="dot-num">Раздел 8</span></div>
+  <div class="side-dot" data-modal="modal9"><span class="dot-num">Раздел 9</span></div>
+  <div class="side-dot" data-modal="modal10"><span class="dot-num">Раздел 10</span></div>
+  <div class="side-dot" data-modal="modal11"><span class="dot-num">Раздел 11</span></div>
 </div>
 
-<!-- ═══ МОДАЛЬНЫЕ ОКНА ═══ -->
+<!-- ═══ МОДАЛЬНЫЕ ОКНА (скрытые блоки из файла) ═══ -->
 
 <!-- Модал 1 — Таблица -->
 <div class="modal-overlay" id="modal1">
@@ -649,7 +872,6 @@
 </footer>
 
 <script>
-  // Открытие модальных окон
   document.querySelectorAll('[data-modal]').forEach(function(el) {
     el.addEventListener('click', function() {
       var id = this.getAttribute('data-modal');
@@ -657,12 +879,10 @@
     });
   });
 
-  // Закрытие по кнопке
   function closeModal(id) {
     document.getElementById(id).classList.remove('active');
   }
 
-  // Закрытие по клику на фон
   document.querySelectorAll('.modal-overlay').forEach(function(overlay) {
     overlay.addEventListener('click', function(e) {
       if (e.target === this) {
@@ -671,7 +891,6 @@
     });
   });
 
-  // Закрытие по Escape
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       document.querySelectorAll('.modal-overlay.active').forEach(function(m) {
