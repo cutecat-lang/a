@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Физминутки для 2 класса — Окружающий мир</title>
+<style>
+  :root{
+    --teal:#1f8a8a;
+    --teal-dark:#136666;
+    --sand:#fdf6e9;
+    --ink:#26323a;
+    --coral:#f2705b;
+    --sky:#e6f4f4;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Trebuchet MS', 'Segoe UI', sans-serif;
+    background:var(--sand);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  /* верхняя плашка */
+  .topbar{
+    background:var(--teal-dark);
+    color:#d6efef;
+    font-size:.8rem;
+    padding:9px 22px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:6px;
+    letter-spacing:.4px;
+  }
+  .topbar span{opacity:.9;}
+  /* шапка */
+  header{
+    background:linear-gradient(120deg,#1f8a8a 0%,#2aa7a0 50%,#7fd1c8 100%);
+    color:#fff;
+    padding:52px 22px 58px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;bottom:-1px;
+    height:46px;
+    background:
+      radial-gradient(circle at 26px -8px, var(--sand) 26px, transparent 27px) repeat-x;
+    background-size:52px 52px;
+  }
+  header h1{
+    margin:0 0 10px;
+    font-size:2.15rem;
+    letter-spacing:.4px;
+    text-shadow:0 2px 8px rgba(0,0,0,.18);
+  }
+  header p{
+    margin:0 auto;
+    max-width:620px;
+    font-size:1.02rem;
+    opacity:.96;
+  }
+  .badge{
+    display:inline-block;
+    background:rgba(255,255,255,.2);
+    border:1px solid rgba(255,255,255,.55);
+    border-radius:999px;
+    padding:4px 18px;
+    font-size:.8rem;
+    margin-bottom:14px;
+    letter-spacing:.6px;
+  }
+  /* боковая панель точек — СПРАВА */
+  .side-dots{
+    position:fixed;
+    right:16px;
+    top:50%;
+    transform:translateY(-50%);
+    display:flex;
+    flex-direction:column;
+    gap:13px;
+    z-index:900;
+    background:rgba(255,255,255,.78);
+    padding:14px 10px;
+    border-radius:16px;
+    box-shadow:0 8px 26px rgba(19,102,102,.18);
+    backdrop-filter:blur(5px);
+    border:1px solid #d8ecec;
+  }
+  .side-dot{
+    width:13px;
+    height:13px;
+    border-radius:50%;
+    background:var(--coral);
+    opacity:.42;
+    cursor:pointer;
+    transition:opacity .2s, transform .2s;
+    position:relative;
+  }
+  .side-dot:hover{opacity:1; transform:scale(1.4);}
+  .side-dot::after{
+    content:attr(data-label);
+    position:absolute;
+    right:24px;
+    top:50%;
+    transform:translateY(-50%);
+    white-space:nowrap;
+    background:var(--teal-dark);
+    color:#fff;
+    font-size:.72rem;
+    padding:3px 9px;
+    border-radius:6px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s;
+  }
+  .side-dot:hover::after{opacity:1;}
+  @media(max-width:900px){
+    .side-dots{
+      right:0;left:0;top:auto;bottom:0;
+      transform:none;
+      flex-direction:row;
+      justify-content:center;
+      border-radius:14px 14px 0 0;
+      padding:12px;
+      gap:10px;
+    }
+    .side-dot::after{display:none;}
+  }
+  /* основная часть */
+  main{
+    max-width:1060px;
+    margin:0 auto;
+    padding:40px 20px 64px;
+    padding-right:66px;
+  }
+  @media(max-width:900px){
+    main{padding-right:20px;padding-bottom:92px;}
+  }
+  .intro{
+    background:#fff;
+    border-radius:18px;
+    padding:26px 30px;
+    box-shadow:0 8px 26px rgba(19,102,102,.10);
+    margin-bottom:36px;
+    border-left:7px solid var(--coral);
+  }
+  .intro h2{margin-top:0;color:var(--teal-dark);}
+  .section-title{
+    font-size:1.4rem;
+    color:var(--teal-dark);
+    margin:40px 0 18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .section-title::before{
+    content:"";
+    width:10px;height:26px;
+    background:var(--coral);
+    border-radius:5px;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:22px;
+  }
+  .card{
+    background:#fff;
+    border-radius:18px;
+    padding:24px 22px 18px;
+    box-shadow:0 6px 20px rgba(19,102,102,.09);
+    border:1px solid #e2efef;
+    transition:transform .18s ease, box-shadow .18s ease;
+    position:relative;
+  }
+  .card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 30px rgba(19,102,102,.17);
+  }
+  .card h3{
+    margin:0 0 10px;
+    color:var(--teal);
+    font-size:1.1rem;
+  }
+  .riddle{
+    font-style:italic;
+    color:#3d4b52;
+    margin:0 0 12px;
+  }
+  .answer{
+    display:none;
+    background:var(--sky);
+    border-radius:10px;
+    padding:9px 13px;
+    font-weight:600;
+    color:var(--teal-dark);
+    border-left:4px solid var(--teal);
+    cursor:pointer;
+    user-select:none;
+  }
+  .answer.show{display:block;}
+  .hint{
+    font-size:.8rem;
+    color:#8aa0a0;
+    margin-top:8px;
+  }
+  .dot{
+    position:absolute;
+    top:14px;
+    right:14px;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:var(--coral);
+    opacity:.35;
+    cursor:pointer;
+    transition:opacity .2s, transform .2s;
+  }
+  .dot:hover{opacity:1; transform:scale(1.35);}
+  /* модалки */
+  .modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(19,40,40,.55);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:1000;
+    backdrop-filter:blur(2px);
+  }
+  .modal-overlay.open{display:flex;}
+  .modal{
+    background:var(--sand);
+    max-width:780px;
+    width:100%;
+    max-height:82vh;
+    overflow-y:auto;
+    border-radius:18px;
+    padding:28px 30px 24px;
+    box-shadow:0 22px 64px rgba(0,0,0,.35);
+    border-top:6px solid var(--coral);
+    animation:pop .22s ease;
+  }
+  @keyframes pop{
+    from{transform:scale(.96);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+  }
+  .modal h3{
+    margin:0 0 14px;
+    color:var(--teal-dark);
+    font-size:1.3rem;
+    padding-right:36px;
+  }
+  .modal p, .modal li{font-size:.95rem;color:#33424a;}
+  .modal ul{padding-left:20px;}
+  .modal table{
+    width:100%;
+    border-collapse:collapse;
+    margin:10px 0 16px;
+    font-size:.9rem;
+  }
+  .modal table td{
+    border:1px solid #d6e6e6;
+    padding:8px 10px;
+    vertical-align:top;
+  }
+  .modal table td:first-child{
+    background:var(--sky);
+    font-weight:600;
+    width:30%;
+    color:var(--teal-dark);
+  }
+  .modal-close{
+    position:sticky;
+    top:0;
+    float:right;
+    background:var(--coral);
+    color:#fff;
+    border:none;
+    width:32px;height:32px;
+    border-radius:50%;
+    font-size:1.1rem;
+    cursor:pointer;
+    line-height:1;
+  }
+  .modal-close:hover{background:#d4553f;}
+  .answer-modal .modal{
+    max-width:460px;
+    border-top-color:var(--teal);
+    text-align:center;
+  }
+  .answer-modal .modal h3{
+    color:var(--teal-dark);
+    padding-right:0;
+  }
+  .answer-modal .modal .ans{
+    font-size:1.25rem;
+    font-weight:700;
+    color:var(--teal);
+    margin:10px 0 4px;
+  }
+  /* подвал */
+  footer{
+    background:#136666;
+    color:#b9d6d6;
+    padding:48px 20px 26px;
+    font-size:.88rem;
+  }
+  .footer-inner{
+    max-width:1060px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:30px;
+  }
+  footer h4{
+    color:#fff;
+    margin:0 0 12px;
+    font-size:1rem;
+    letter-spacing:.4px;
+  }
+  footer p, footer li{
+    margin:0 0 6px;
+    line-height:1.5;
+  }
+  footer ul{
+    list-style:none;
+    padding:0;
+    margin:0;
+  }
+  footer a{
+    color:#7fd1c8;
+    text-decoration:none;
+  }
+  footer a:hover{text-decoration:underline;}
+  .footer-bottom{
+    max-width:1060px;
+    margin:34px auto 0;
+    padding-top:16px;
+    border-top:1px solid rgba(255,255,255,.12);
+    text-align:center;
+    font-size:.78rem;
+    color:#8fb3b3;
+  }
+  .secret{
+    color:#136666;
+    text-decoration:none;
+    font-size:.55rem;
+    opacity:.12;
+    transition:opacity .3s;
+    display:inline-block;
+    margin-top:6px;
+  }
+  .secret:hover{opacity:.9; color:#7fd1c8;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>МБОО «Центр развития „Светлячок“» · Методическое объединение</span>
+  <span>2025</span>
+</div>
+
+<header>
+  <div class="badge">Окружающий мир · 2 класс</div>
+  <h1>Физминутки на уроке</h1>
+  <p>Интерактивная страница с весёлыми физминутками, загадками и секретами для второклассников. Подготовлено в рамках методического объединения учителей начальных классов.</p>
+</header>
+
+<div class="side-dots">
+  <span class="side-dot" data-modal="s1"  data-label="Паспорт урока"></span>
+  <span class="side-dot" data-modal="s2"  data-label="Орг. момент"></span>
+  <span class="side-dot" data-modal="s3"  data-label="Беседа о погоде"></span>
+  <span class="side-dot" data-modal="s4"  data-label="Неживая природа"></span>
+  <span class="side-dot" data-modal="s5"  data-label="Первоцветы"></span>
+  <span class="side-dot" data-modal="s6"  data-label="Птицы весной"></span>
+  <span class="side-dot" data-modal="s7"  data-label="Причина-следствие"></span>
+  <span class="side-dot" data-modal="s8"  data-label="Групповая работа"></span>
+  <span class="side-dot" data-modal="s9"  data-label="Маршрутный лист"></span>
+  <span class="side-dot" data-modal="s10" data-label="Итог и рефлексия"></span>
+  <span class="side-dot" data-modal="s11" data-label="Оценка работы"></span>
+  <span class="side-dot" data-modal="s12" data-label="Карточки"></span>
+</div>
+
+<main>
+  <section class="intro">
+    <h2>Здравствуйте, ребята!</h2>
+    <p>Сегодня мы отправимся в гости к весне и немного подвигаемся. На этой странице собраны физминутки, загадки и небольшие секреты о весенних изменениях в природе. Нажмите на карточку, чтобы увидеть ответ, а маленькие точки в углу карточек и справа на панели откроют дополнительные материалы.</p>
+  </section>
+
+  <h2 class="section-title">Физминутки в движении</h2>
+  <div class="grid">
+
+    <div class="card">
+      <span class="dot" data-modal="a1" title="Ответ"></span>
+      <h3>Физминутка 1</h3>
+      <p class="riddle">Светит, да не греет — зимой так говорят. А весной поднимется выше и согреет всех подряд. Что это?</p>
+      <div class="answer" onclick="this.classList.toggle('show')">Показать ответ</div>
+      <p class="hint">Нажмите, чтобы увидеть ответ</p>
+    </div>
+
+    <div class="card">
+      <span class="dot" data-modal="a2" title="Ответ"></span>
+      <h3>Физминутка 2</h3>
+      <p class="riddle">Льдины плывут, сталкиваются и разбиваются. Как называется это весеннее явление?</p>
+      <div class="answer" onclick="this.classList.toggle('show')">Показать ответ</div>
+      <p class="hint">Нажмите, чтобы увидеть ответ</p>
+    </div>
+
+    <div class="card">
+      <span class="dot" data-modal="a3" title="Ответ"></span>
+      <h3>Физминутка 3</h3>
+      <p class="riddle">Река переполняется водой и выходит из берегов — затапливает луга, кусты и деревья. Как это называется?</p>
+      <div class="answer" onclick="this.classList.toggle('show')">Показать ответ</div>
+      <p class="hint">Нажмите, чтобы увидеть ответ</p>
+    </div>
+
+    <div class="card">
+      <span class="dot" data-modal="a4" title="Ответ"></span>
+      <h3>Физминутка 4</h3>
+      <p class="riddle">От весеннего тепла земля сверху просыхает, а в глубине остаётся влажной. Что это за явление?</p>
+      <div class="answer" onclick="this.classList.toggle('show')">Показать ответ</div>
+      <p class="hint">Нажмите, чтобы увидеть ответ</p>
+    </div>
+
+  </div>
+
+  <h2 class="section-title">Физминутки для пальчиков</h2>
+  <div class="grid">
+
+    <div class="card">
+      <span class="dot" data-modal="a5" title="Ответ"></span>
+      <h3>Физминутка 5</h3>
+      <p class="riddle">Ранней весной в лесу много света и влаги. Эти растения расцветают первыми, а питание берут из подземных «кладовых». Кто они?</p>
+      <div class="answer" onclick="this.classList.toggle('show')">Показать ответ</div>
+      <p class="hint">Нажмите, чтобы увидеть ответ</p>
+    </div>
+
+    <div class="card">
+      <span class="dot" data-modal="a6" title="Ответ"></span>
+      <h3>Физминутка 6</h3>
+      <p class="riddle">Жёлтые цветки-«солнышки», стебель и низ листа в «шубке-чешуйках», длинное ползучее корневище. Что это за первоцвет?</p>
+      <div class="answer" onclick="this.classList.toggle('show')">Показать ответ</div>
+      <p class="hint">Нажмите, чтобы увидеть ответ</p>
+    </div>
+
+    <div class="card">
+      <span class="dot" data-modal="a7" title="Ответ"></span>
+      <h3>Физминутка 7</h3>
+      <p class="riddle">Пушистый стебелёк, цветки сначала розовые, потом синие; толстое ветвистое корневище. Назовите растение.</p>
+      <div class="answer" onclick="this.classList.toggle('show')">Показать ответ</div>
+      <p class="hint">Нажмите, чтобы увидеть ответ</p>
+    </div>
+
+  </div>
+
+  <h2 class="section-title">Физминутки для глаз</h2>
+  <div class="grid">
+
+    <div class="card">
+      <span class="dot" data-modal="a8" title="Ответ"></span>
+      <h3>Физминутка 8</h3>
+      <p class="riddle">Зимующие птицы почувствовали тепло: звонко запели синицы, зачирикали воробьи. А кто возвращается весной из тёплых краёв?</p>
+      <div class="answer" onclick="this.classList.toggle('show')">Показать ответ</div>
+      <p class="hint">Нажмите, чтобы увидеть ответ</p>
+    </div>
+
+    <div class="card">
+      <span class="dot" data-modal="a9" title="Ответ"></span>
+      <h3>Физминутка 9</h3>
+      <p class="riddle">Эти перелётные птицы строят гнёзда, откладывают и насиживают яйца, заботятся о птенцах. Что они делают весной?</p>
+      <div class="answer" onclick="this.classList.toggle('show')">Показать ответ</div>
+      <p class="hint">Нажмите, чтобы увидеть ответ</p>
+    </div>
+
+  </div>
+
+  <h2 class="section-title">Взаимосвязи в природе</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="dot" data-modal="a10" title="Ответ"></span>
+      <h3>Физминутка 10</h3>
+      <p class="riddle">Солнце выше → теплее → тает снег → влага → появляются растения и прилетают птицы. Что это за цепочка?</p>
+      <div class="answer" onclick="this.classList.toggle('show')">Показать ответ</div>
+      <p class="hint">Нажмите, чтобы увидеть ответ</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h4>Об организации</h4>
+      <p>МБОО «Центр развития „Светлячок“»</p>
+      <p>Методическое объединение учителей начальных классов</p>
+    </div>
+    <div>
+      <h4>Контакты</h4>
+      <p>Телефон: +7 915 482-19-76</p>
+      <p>E-mail: <a href="mailto:svetlyachok@example.ru">svetlyachok@example.ru</a></p>
+    </div>
+    <div>
+      <h4>Режим работы</h4>
+      <p>Пн–Пт: 08:30 – 17:30</p>
+      <p>Сб: 09:00 – 13:00</p>
+      <p>Вс: выходной</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 МБОО «Центр развития „Светлячок“». Все права защищены.<br>
+    Материал подготовлен в рамках методического объединения учителей начальных классов.
+    <br>
+    <a class="secret" href="demo_okr_got.docx" download>скачать материал</a>
+  </div>
+</footer>
+
+<!-- ===== БЛОКИ ИЗ ФАЙЛА (боковые точки) ===== -->
+
+<div class="modal-overlay" id="s1">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>Паспорт урока</h3>
+    <table>
+      <tr><td>Учебный предмет</td><td>Окружающий мир</td></tr>
+      <tr><td>Класс</td><td>2 класс</td></tr>
+      <tr><td>Тема урока</td><td>«В гости к весне»</td></tr>
+      <tr><td>Цель урока</td><td>Формирование у обучающихся 2 класса целостного представления о весенних изменениях в неживой и живой природе родного края и их взаимосвязи.</td></tr>
+      <tr><td>Задачи урока</td><td>
+        <b>Дидактические:</b> 1. Актуализировать знания о сезонных изменениях в природе.<br>
+        2. Познакомить с весенними явлениями неживой природы: подъёмом солнца над горизонтом, потеплением, таянием снега и ручьями, ледоходом, половодьем, оттаиванием почвы, весенними осадками (дождём).<br>
+        3. Познакомить с весенними явлениями живой природы: появлением раннецветущих растений («кладовые» – корневища и луковицы), пением зимующих птиц, прилётом перелётных птиц, гнездованием.<br>
+        4. Создать условия для формирования умения устанавливать причинно-следственные связи между явлениями неживой и живой природы.<br>
+        5. Закрепить правила безопасного поведения на льду в период ледохода и половодья.<br><br>
+        <b>Развивающие:</b> 1. Способствовать формированию умения анализировать, классифицировать природные явления, делать микровыводы.<br>
+        2. Содействовать развитию связной речи, умению работать с учебником, презентацией, документ-камерой.<br>
+        3. Обеспечить условия для развития навыков групповой и индивидуальной работы, самоконтроля через маршрутный лист.<br>
+        4. Создать условия для формирования умения строить модель-схему взаимосвязей в природе.<br><br>
+        <b>Воспитательные:</b> 1. Создавать условия для формирования бережного отношения к природе.<br>
+        2. Способствовать усвоению правил безопасного поведения у водоемов весной.<br>
+        3. Способствовать формированию наблюдательности, любознательности и любви к родному краю.
+      </td></tr>
+      <tr><td>Планируемые результаты</td><td>
+        <b>Предметные:</b> обучающиеся научатся:<br>
+        – различать и называть весенние явления неживой природы (потепление, таяние снега, ручьи, ледоход, половодье, оттаивание почвы, дождь);<br>
+        – различать и называть весенние явления живой природы (раннецветущие растения, пение зимующих птиц, прилёт перелётных птиц, гнездование);<br>
+        – узнавать на рисунках первоцветы (чистяк весенний, мать-и-мачеха, печёночница благородная, ветреница лютичная, хохлатка, медуница) и перелётных птиц (скворец, зяблик, жаворонок, трясогузка);<br>
+        – объяснять взаимосвязь явлений неживой и живой природы;<br>
+        – называть правила безопасного поведения на льду весной.<br><br>
+        <b>Метапредметные:</b><br>
+        Познавательные: находить информацию в учебнике и на иллюстрациях, устанавливать причинно-следственные связи, строить модель-схему, делать выводы.<br>
+        Регулятивные: определять тему и цель урока, отмечать пройденные этапы в маршрутном листе, оценивать результат работы.<br>
+        Коммуникативные: слушать учителя и одноклассников, вступать в диалог, работать в группе, аргументировать свою точку зрения.<br><br>
+        <b>Личностные:</b> проявлять интерес к природе; осознавать правила безопасного поведения на льду в период ледохода и половодья; проявлять бережное отношение к растениям (в том числе к первоцветам) и птицам.
+      </td></tr>
+      <tr><td>Формы работы на уроке</td><td>Фронтальная, парная, индивидуальная</td></tr>
+      <tr><td>Используемые средства обучения</td><td>Учебник А.А. Плешакова «Окружающий мир», 2 класс, 2 часть (с. 86–89); презентация; интерактивная доска; документ-камера; карточки для групповой работы; модель-схема; сигнальные карточки рефлексии; маршрутные листы.</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="modal-overlay" id="s2">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>I. Организационный момент и самоопределение (2 мин.)</h3>
+    <p><b>Учитель:</b> Здравствуйте, ребята! Сегодня урок окружающего мира у вас вести буду я. Приготовьтесь к путешествию. Давайте проверим осанку: спина прямая, ноги ровно на полу, руки на парте. На партах учебник, ручки, карточки и маршрутный лист. Всё на месте? Тогда начинаем урок.</p>
+    <p><b>Учитель:</b> Послушайте загадку, ответ скажите хором:<br>
+    «Она приходит с ласкою<br>
+    И со своею сказкою.<br>
+    Волшебной палочкой взмахнёт –<br>
+    В лесу подснежник расцветёт».</p>
+    <p><b>Учитель:</b> Что это?<br><b>Дети (хором):</b> Весна!</p>
+    <p><b>Учитель:</b> Молодцы! Посмотрите на с. 86. Прочитайте про себя заголовок и скажите, какая у нас тема и цель.<br>
+    <b>Дети:</b> Тема – «В гости к весне». Цель – узнать, что меняется весной в неживой и живой природе, и научиться рассказывать о наблюдениях.</p>
+    <p><b>Учитель:</b> Давайте вспомним, что относится к неживой природе?<br>
+    <b>Дети:</b> Камень, вода, солнце, стол, карандаш, дом.</p>
+    <p><b>Учитель:</b> А что относится к живой природе?<br>
+    <b>Дети:</b> Птицы, животные, растения, насекомые, грибы.</p>
+    <p><b>Учитель:</b> Отлично! Возьмите маршрутные листы. Четыре квадратика – это четыре остановки. После каждой ставим галочку. В конце впишем главный вывод.</p>
+    <p><b>Микровывод учителя:</b> Итак, мы отправляемся в гости к весне, чтобы проследить, как весеннее солнце меняет неживую природу и как вслед за этим пробуждается природа живая.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="s3">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>II. Изучение нового материала (9 мин.) – презентация</h3>
+    <p><b>1. Беседа о погоде (фронтальная, с. 86)</b></p>
+    <p><b>Учитель:</b> Посмотрите на слайд и вспомните, что мы видим за окном в нашем родном Ставропольском крае. Что изменилось с приходом весны?<br>
+    <b>Дети:</b> Стало теплее, солнце ярче и выше поднимается, дни стали длиннее, снег тает, небо голубое и высокое, почки набухают, первые цветы появляются, земля оттаивает, громче поют, перелётные возвращаются.</p>
+    <p><b>Микровывод учителя:</b> Вот видите: солнце поднялось выше – сразу и теплее стало, и дни длиннее, и всё вокруг оживает. Значит, все перемены в природе начинаются с солнца – и в нашем крае тоже.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="s4">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>2. Неживая природа весной</h3>
+    <p><b>Учитель:</b> Зимой про солнце говорили: «Светит, да не греет». А весной оно поднимается выше и греет по-настоящему. Снег тает – бегут ручьи.</p>
+    <p>(выводит слайд с ледоходом и половодьем) Посмотрите на экран. Что на первой картинке?<br>
+    <b>Дети:</b> Льдины плывут, сталкиваются!</p>
+    <p><b>Учитель:</b> Верно. Льдины – большие и маленькие – быстро плывут по течению, сталкиваются и разбиваются. Это называется ледоход. Давайте хором произнесём это слово.<br>
+    <b>Дети (хором):</b> Ледоход.</p>
+    <p><b>Учитель:</b> Обратите внимание, что оно образовано от слов «лёд» и «ход» с помощью соединительной гласной о. Запомните: весной по льду ходить опасно – он может проломиться. А что изображено на второй картинке?<br>
+    <b>Дети:</b> Вода вышла из берегов, всё затопила!</p>
+    <p><b>Учитель:</b> Правильно. От растаявшего снега и льда река переполняется водой и выходит из берегов. Вода затапливает луга, кусты, деревья, иногда даже целые леса. Такой разлив называется половодье. Давайте хором произнесём это слово.<br>
+    <b>Дети (хором):</b> Половодье.</p>
+    <p><b>Учитель:</b> Обратите внимание, что при произношении вместо первых двух гласных «о», мы слышим звук «а»: «Палаводье», но правильно писать «о». Запомните это. От весеннего тепла оттаивает почва: сверху просыхает, а в глубине остаётся влажной – это нужно растениям.</p>
+    <p><b>Микро-закрепление:</b><br>
+    1. Как называется явление, когда на реке плывут и сталкиваются льдины?<br>
+    2. А как называется весенний разлив реки?<br>
+    3. Почему опасно выходить на лёд?<br>
+    <b>Дети:</b> Ледоход; половодье. Лёд подтаивает, непрочный, может проломиться.</p>
+    <p><b>Учитель:</b> Отметьте этап 1 в маршрутном листе.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="s5">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>3. Раннецветущие растения</h3>
+    <p><b>Учитель:</b> Ранней весной в лесу много света – листья ещё не распустились, и влаги в почве много. Вот и зацветают раннецветущие травы, хотя кое-где ещё лежит снег. Питание они берут из своих «кладовых» – утолщённых подземных частей: корневищ и луковиц. Запасы накопились там ещё в прошлом году. Но цветут они недолго, сорванные первоцветы быстро вянут и не дают семян.</p>
+    <p>(выводит слайд с шестью первоцветами) Посмотрите на экран. Назовём растения по цепочке и запомним отличия.</p>
+    <ul>
+      <li><b>Чистяк весенний.</b> Цветки жёлтые, листья круглые, как сердечки; под землёй – пучок клубеньков.</li>
+      <li><b>Мать-и-мачеха.</b> Жёлтые цветки-«солнышки», стебель и низ листа в «шубке-чешуйках»; длинное ползучее корневище.</li>
+      <li><b>Печёночница благородная.</b> Синие цветки, листья из трёх долей; короткое плотное корневище.</li>
+      <li><b>Ветреница лютичная.</b> Тонкий стебель, жёлтые цветки, резные листья «зонтиком»; тонкое ползучее корневище с клубеньками.</li>
+      <li><b>Хохлатка.</b> Кисточка цветков, похожих на «носики», листья как пёрышки; клубень-луковичка.</li>
+      <li><b>Медуница.</b> Пушистый стебелёк, цветки сначала розовые, потом синие; толстое ветвистое корневище.</li>
+    </ul>
+    <p><b>Учитель:</b> Почему их нужно беречь и не рвать?<br>
+    <b>Дети:</b> Они цветут недолго, сорванные быстро вянут и не дают семян.</p>
+    <p><b>Микро-закрепление:</b><br>
+    1. Почему раннецветущие растения расцветают так рано?<br>
+    <b>Дети:</b> Много света и влаги, а питание – из подземных «кладовых».<br>
+    2. Что служит «кладовыми»?<br>
+    <b>Дети:</b> Корневища, луковицы.</p>
+    <p><b>Учитель:</b> Отметьте этап 2 в маршрутном листе.</p>
+    <p><b>Пальчиковая физминутка:</b><br>
+    «Раз-два-три-четыре-пять – (сжимаем и разжимаем кулачки)<br>
+    Будем пальчики считать. (соединяем по очереди пальцы с большим)<br>
+    Раз-два-три-четыре-пять – (снова сжимаем-разжимаем)<br>
+    Все готовы продолжать!» (хлопок в ладоши)</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="s6">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>4. Птицы весной</h3>
+    <p><b>Учитель:</b> Зимующие птицы почувствовали тепло: звонко запели синицы, зачирикали воробьи. Возвращаются перелётные птицы. Они строят гнёзда, откладывают и насиживают яйца, заботятся о птенцах.</p>
+    <p>(выводит слайд с четырьмя птицами и подписями) Посмотрите на слайд. Я назову птиц, а вы повторите хором: это скворец, зяблик, жаворонок, трясогузка. Скворец, жаворонок, трясогузка уже прилетали к нам в родной край.</p>
+    <p><b>Учитель:</b> В нашем крае зяблик может найти еду, а например трясогузка, которой нужны насекомые – не может, поэтому и улетает.</p>
+    <p><b>Микро-закрепление:</b><br>
+    1. Какие птицы возвращаются к нам весной и что они делают?<br>
+    <b>Дети:</b> Перелётные – скворец, зяблик, жаворонок, трясогузка. Они строят гнёзда, насиживают яйца, заботятся о птенцах.<br>
+    2. Как ведут себя зимующие птицы весной?<br>
+    <b>Дети:</b> Чувствуют тепло, звонко поют и чирикают.</p>
+    <p><b>Микровывод:</b> Молодцы. Весной возвращаются перелётные птицы и начинается гнездование – и в нашем крае тоже.</p>
+    <p><b>Учитель:</b> Отметьте этап 3 в маршрутном листе.</p>
+    <p><b>Физминутка для глаз:</b> Отдохнут наши глазки. Глаза вверх, вниз, влево-вправо. Поморгали, закрыли, открыли. Молодцы!</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="s7">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>5. Интерактив на презентации, карточки в парах</h3>
+    <p><b>Учитель:</b> Поработаем в парах. На столе у вас лежат карточки с таблицей, соедините причину и следствие. Я показываю пример, все смотрят.</p>
+    <ul>
+      <li>Солнце выше → теплее, тает снег. (пример)</li>
+      <li>Тает снег и лёд → ледоход, половодье.</li>
+      <li>Влага и свет → раннецветущие растения.</li>
+      <li>Корм и тепло → прилёт птиц.</li>
+    </ul>
+    <p><b>Учитель:</b> Теперь проверим, правильно ли вы выполнили задание. Выходи, Имя, проведи стрелки.</p>
+    <p>Ученик проводит стрелки, объясняет свой выбор, остальные проверяют.</p>
+    <p><b>Микровывод учителя:</b> по этой таблице мы видим, как всё в природе связано между собой. Отметьте в маршрутном листе этап 4.</p>
+    <p><b>Физминутка возле парт:</b> А теперь встаньте возле парт, мы немного разомнёмся. Руки подняли вверх – потянулись, опустили вниз. Руки на пояс – наклонились влево, вправо. Повернулись влево, вправо. Молодцы, тихо сели.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="s8">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>III. Первичное закрепление. Документ-камера</h3>
+    <p><b>1. Групповая работа по карточке («Весенние явления») + документ-камера (1,5 мин)</b></p>
+    <p><b>Учитель:</b> А теперь поработаем в группах. У каждой группы один лист. На нём список весенних явлений с номерами и подсказками в скобках и две колонки: «Живая природа» и «Неживая природа». Ваша задача – вписать номера явлений в нужную колонку. Названия писать не нужно, только цифры. Работаем дружно, советуемся. Время – одна минута. Начали!</p>
+    <p>(Дети в группах вписывают цифры ручкой в колонки. Учитель берёт чистый бланк и кладёт под документ-камеру.)</p>
+    <p><b>Учитель:</b> Посмотрите на экран. Здесь такой же бланк, но пустой. Кто хочет выйти и написать маркером цифры в колонки – как правильно?</p>
+    <p>Ученик выходит и пишет маркером/стилусом прямо поверх изображения с камеры: в «Живую» – 6, 7, 8; в «Неживую» – 1, 2, 3, 4, 5. Класс сверяет со своими листами.</p>
+    <p><b>Учитель:</b> Кто не согласен?<br><b>Дети:</b> Все согласны.</p>
+    <p><b>Микровывод:</b> Молодцы! Вы правильно разделили явления: к неживой природе относятся таяние снега, ледоход, половодье, оттаивание почвы, дождь и гроза; к живой – первоцветы, прилёт птиц и гнездование птиц.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="s9">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>2. Маршрутный лист через документ-камеру (1,5 мин)</h3>
+    <p><b>Учитель:</b> Кладу под камеру маршрутный лист *Имя*. Видите, она отметила все этапы. Давайте проверим: все ли этапы отмечены у вас?<br><b>Дети:</b> Да.</p>
+    <p><b>Учитель:</b> Теперь впишите в поле «Мой вывод» главную, по вашему мнению, причину весенних изменений. (Дети вписывают.) Кто хочет прочитать, что получилось?<br><b>Ученик:</b> Главная причина – весеннее солнце.</p>
+    <p><b>Микровывод учителя:</b> Верно! Солнце поднимается выше – теплеет, тает снег, оттаивает почва, появляются растения и прилетают птицы. И всё это происходит в природе нашего родного края.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="s10">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>IV. Обобщение, итог и рефлексия (1 мин.)</h3>
+    <p><b>Учитель:</b> Ребята, откройте маршрутные листы. Проверим, все ли остановки мы прошли. Первая остановка какая?<br><b>Дети:</b> Неживая природа весной.</p>
+    <p><b>Учитель:</b> Как меняется высота солнца весной и что происходит в природе?<br><b>Дети:</b> Солнце поднимается выше, теплеет, тает снег, бегут ручьи, начинается ледоход и половодье, оттаивает почва, идут дожди.</p>
+    <p><b>Учитель:</b> Вторая остановка?<br><b>Дети:</b> Раннецветущие растения.</p>
+    <p><b>Учитель:</b> Назовите три первоцвета и скажите, откуда они берут питание.<br><b>Дети:</b> Чистяк весенний, мать-и-мачеха, медуница. Питание берут из подземных «кладовых» – корневищ, луковиц.</p>
+    <p><b>Учитель:</b> Третья остановка?<br><b>Дети:</b> Птицы весной.</p>
+    <p><b>Учитель:</b> Что происходит с птицами весной?<br><b>Дети:</b> Зимующие поют и чирикают, перелётные возвращаются, строят гнёзда и выводят птенцов.</p>
+    <p><b>Учитель:</b> Четвёртая остановка?<br><b>Дети:</b> Взаимосвязи в природе.</p>
+    <p><b>Учитель:</b> Как связаны неживая и живая природа? Приведите пример. Вспоминаем карточку «причина-следствие»<br><b>Дети:</b> Солнце выше – теплее – тает снег – влага – появляются растения и прилетают птицы.</p>
+    <p><b>Учитель:</b> Какие явления вы наблюдали в родном крае?<br><b>Дети:</b> Таяние снега, ручьи, ледоход, половодье, первые цветы, прилёт птиц.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="s11">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>Оценка работы</h3>
+    <p><b>Учитель:</b> Хорошо. Кладу под камеру маршрутный лист *Имя*. Смотрите, она отметила все этапы. Давайте проверим: все ли этапы отмечены у вас?<br><b>Дети:</b> Да.</p>
+    <p><b>Учитель:</b> Теперь впишите в поле «Мой вывод» главную, по вашему мнению, причину весенних изменений. (Дети вписывают.) Кто хочет прочитать, что получилось?<br><b>Ученик:</b> Главная причина – весеннее солнце.</p>
+    <p><b>Микровывод учителя:</b> Верно! Солнце поднимается выше – теплеет, тает снег, оттаивает почва, появляются растения и прилетают птицы. Всё это происходит и в природе нашего родного края. Мы прошли все четыре остановки. Главная причина весенних изменений – весеннее солнце.</p>
+    <p><b>Учитель:</b> Оцените работу цветными карандашами: зелёный – если всё поняли и работали; жёлтый – были трудности; красный – не поняли. Вы все молодцы, хочу отметить особенно активную работу *Имена детей*. На этом урок закончен, всем спасибо.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="s12">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>Раздаточные материалы</h3>
+    <p><b>Маршрутный лист «В гости к весне»</b></p>
+    <p>Имя: ______________________</p>
+    <ul>
+      <li>1. Неживая природа весной ☐</li>
+      <li>2. Раннецветущие растения ☐</li>
+      <li>3. Птицы весной ☐</li>
+      <li>4. Взаимосвязи в природе ☐</li>
+    </ul>
+    <p>Мой вывод: главная причина весенних изменений – _____________________</p>
+    <hr style="border:none;border-top:1px dashed #cfe0e0;margin:18px 0;">
+    <p><b>Карточка «Причина-следствие»</b></p>
+    <table>
+      <tr><td>Солнце выше</td><td>Тает снег</td></tr>
+      <tr><td>Тает снег и лёд</td><td>Раннецветущие растения</td></tr>
+      <tr><td>Влага и свет</td><td>Прилёт птиц</td></tr>
+      <tr><td>Корм и тепло</td><td>Ледоход, половодье</td></tr>
+    </table>
+    <hr style="border:none;border-top:1px dashed #cfe0e0;margin:18px 0;">
+    <p><b>Карточка «Весенние явления»</b></p>
+    <ol>
+      <li>Таяние снега (ручей)</li>
+      <li>Ледоход (льдины)</li>
+      <li>Половодье (разлив)</li>
+      <li>Оттаивание почвы (земля)</li>
+      <li>Дождь, гроза (туча)</li>
+      <li>Первоцветы (цветок)</li>
+      <li>Прилёт птиц (птица)</li>
+      <li>Гнездование птиц (появление птенцов)</li>
+    </ol>
+    <table>
+      <tr><td>Живая природа</td><td>Неживая природа</td></tr>
+      <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===== ОТВЕТЫ НА ЗАГАДКИ (точки на карточках) ===== -->
+
+<div class="modal-overlay answer-modal" id="a1"><div class="modal"><button class="modal-close" onclick="closeModal()">×</button><h3>Физминутка 1</h3><p class="ans">Солнце</p><p>Весной оно поднимается выше и греет по-настоящему.</p></div></div>
+<div class="modal-overlay answer-modal" id="a2"><div class="modal"><button class="modal-close" onclick="closeModal()">×</button><h3>Физминутка 2</h3><p class="ans">Ледоход</p><p>Льдины плывут, сталкиваются и разбиваются.</p></div></div>
+<div class="modal-overlay answer-modal" id="a3"><div class="modal"><button class="modal-close" onclick="closeModal()">×</button><h3>Физминутка 3</h3><p class="ans">Половодье</p><p>Река выходит из берегов и затапливает луга.</p></div></div>
+<div class="modal-overlay answer-modal" id="a4"><div class="modal"><button class="modal-close" onclick="closeModal()">×</button><h3>Физминутка 4</h3><p class="ans">Оттаивание почвы</p><p>Сверху почва просыхает, а в глубине остаётся влажной.</p></div></div>
+<div class="modal-overlay answer-modal" id="a5"><div class="modal"><button class="modal-close" onclick="closeModal()">×</button><h3>Физминутка 5</h3><p class="ans">Раннецветущие растения</p><p>Питание берут из «кладовых» — корневищ и луковиц.</p></div></div>
+<div class="modal-overlay answer-modal" id="a6"><div class="modal"><button class="modal-close" onclick="closeModal()">×</button><h3>Физминутка 6</h3><p class="ans">Мать-и-мачеха</p><p>Жёлтые цветки-«солнышки», стебель в «шубке-чешуйках».</p></div></div>
+<div class="modal-overlay answer-modal" id="a7"><div class="modal"><button class="modal-close" onclick="closeModal()">×</button><h3>Физминутка 7</h3><p class="ans">Медуница</p><p>Цветки сначала розовые, потом синие.</p></div></div>
+<div class="modal-overlay answer-modal" id="a8"><div class="modal"><button class="modal-close" onclick="closeModal()">×</button><h3>Физминутка 8</h3><p class="ans">Перелётные птицы</p><p>Скворец, зяблик, жаворонок, трясогузка.</p></div></div>
+<div class="modal-overlay answer-modal" id="a9"><div class="modal"><button class="modal-close" onclick="closeModal()">×</button><h3>Физминутка 9</h3><p class="ans">Гнездование</p><p>Строят гнёзда, насиживают яйца, заботятся о птенцах.</p></div></div>
+<div class="modal-overlay answer-modal" id="a10"><div class="modal"><button class="modal-close" onclick="closeModal()">×</button><h3>Физминутка 10</h3><p class="ans">Взаимосвязь в природе</p><p>Всё начинается с весеннего солнца.</p></div></div>
+
+<script>
+  const dots = document.querySelectorAll('.dot, .side-dot');
+  const overlays = document.querySelectorAll('.modal-overlay');
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const id = dot.getAttribute('data-modal');
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.add('open');
+    });
+  });
+
+  overlays.forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) overlay.classList.remove('open');
+    });
+  });
+
+  function closeModal(){
+    document.querySelectorAll('.modal-overlay.open').forEach(o => o.classList.remove('open'));
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+
+</body>
+</html>
